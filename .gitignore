@@ -1,0 +1,7 @@
+# 로컬 QA/보안 리포트 및 도구 상태 (공개 저장소에 올리지 않음)
+.gstack/
+.wrangler/
+
+# OS/editor
+Thumbs.db
+.DS_Store

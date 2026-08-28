@@ -80,11 +80,13 @@
     home: { ko: '홈', en: 'Home', zh: '首页', ja: 'ホーム' },
     privacy: { ko: '개인정보처리방침', en: 'Privacy Policy', zh: '隐私政策', ja: 'プライバシーポリシー' },
     emailReject: { ko: '이메일무단수집거부', en: 'No Unauthorized Email Collection', zh: '禁止擅自收集电子邮件', ja: 'メール無断収集拒否' },
+    // ceo/bizNo/fax 라벨은 현재 미사용 — 킥오프에서 실데이터 확보 시 renderFooter에 복원용
     ceo: { ko: '대표자', en: 'CEO', zh: '代表', ja: '代表者' },
     addr: { ko: '주소', en: 'Address', zh: '地址', ja: '住所' },
     bizNo: { ko: '사업자등록번호', en: 'Business Reg. No.', zh: '营业执照号', ja: '事業者登録番号' },
     tel: { ko: '대표전화', en: 'Tel', zh: '电话', ja: '電話' },
     fax: { ko: '팩스', en: 'Fax', zh: '传真', ja: 'FAX' },
+    telDisplay: { ko: '031-804-9385', en: '+82-31-804-9385', zh: '+82-31-804-9385', ja: '+82-31-804-9385' },
     email: { ko: '이메일', en: 'Email', zh: '电子邮件', ja: 'メール' },
     addrVal: {
       ko: '경기도 김포시',
@@ -280,7 +282,7 @@
     html += '<strong>주식회사 브록스 (BLOCX INC.)</strong><br>';
     // 대표자/사업자등록번호/팩스/상세주소는 킥오프에서 확보 후 이 블록에 추가 (미확인 정보는 표기하지 않음)
     html += t(COMMON.addr) + ': ' + t(COMMON.addrVal) + '<br>';
-    html += t(COMMON.tel) + ': <a href="tel:0318049385">031-804-9385</a> &nbsp;|&nbsp; ' + t(COMMON.email) + ': <a href="mailto:blocxinc@gmail.com">blocxinc@gmail.com</a>';
+    html += t(COMMON.tel) + ': <a href="tel:+82-31-804-9385">' + t(COMMON.telDisplay) + '</a> &nbsp;|&nbsp; ' + t(COMMON.email) + ': <a href="mailto:blocxinc@gmail.com">blocxinc@gmail.com</a>';
     html += '</address>';
     // 통신판매업 신고번호: 판매행위(결제 기능)가 있는 경우에만 표기 — 현재 소개형 사이트로 생략
     html += '<p class="copyright">© 2026 BLOCX INC. All rights reserved.</p>';

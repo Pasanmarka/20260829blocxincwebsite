@@ -196,6 +196,14 @@ body.home { overflow: hidden; height: 100vh; height: 100dvh; }
 }
 .video-toggle:hover { background: rgba(255, 255, 255, .32); }
 
+/* 메인 좌하단 개인정보처리방침 링크 (메인은 푸터 미노출이므로 별도 배치) */
+.home-privacy-link {
+  position: fixed; left: var(--sp-3); bottom: var(--sp-3); z-index: 5;
+  color: rgba(255, 255, 255, .85); font-size: 13px; text-decoration: underline;
+  text-underline-offset: 3px; padding: 8px 0; min-height: 44px; display: inline-flex; align-items: center;
+}
+.home-privacy-link:hover { color: #fff; }
+
 /* 모션 최소화 선호 시: 비디오 숨기고 poster 폴백 노출 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
