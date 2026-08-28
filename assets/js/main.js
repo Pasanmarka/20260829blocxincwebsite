@@ -87,16 +87,10 @@
     fax: { ko: '팩스', en: 'Fax', zh: '传真', ja: 'FAX' },
     email: { ko: '이메일', en: 'Email', zh: '电子邮件', ja: 'メール' },
     addrVal: {
-      ko: '경기도 김포시 [상세주소 - 킥오프 확보 필요]',
-      en: 'Gimpo-si, Gyeonggi-do, Korea [Full address TBD]',
-      zh: '韩国京畿道金浦市 [详细地址待确认]',
-      ja: '韓国京畿道金浦市 [詳細住所は確認中]'
-    },
-    telVal: {
-      ko: '031-804-9385 [확인 필요]',
-      en: '031-804-9385 [TBC]',
-      zh: '031-804-9385 [待确认]',
-      ja: '031-804-9385 [確認中]'
+      ko: '경기도 김포시',
+      en: 'Gimpo-si, Gyeonggi-do, Republic of Korea',
+      zh: '韩国京畿道金浦市',
+      ja: '韓国京畿道金浦市'
     },
     menuOpen: { ko: '메뉴 열기', en: 'Open menu', zh: '打开菜单', ja: 'メニューを開く' },
     menuClose: { ko: '메뉴 닫기', en: 'Close menu', zh: '关闭菜单', ja: 'メニューを閉じる' },
@@ -284,11 +278,9 @@
     html += '</div>';
     html += '<address>';
     html += '<strong>주식회사 브록스 (BLOCX INC.)</strong><br>';
-    // [미확인-플레이스홀더] 대표자/주소 상세/사업자등록번호/팩스는 킥오프 확보 필요
-    html += t(COMMON.ceo) + ': [대표자명 - 킥오프 확보 필요] &nbsp;|&nbsp; ' + t(COMMON.addr) + ': ' + t(COMMON.addrVal) + '<br>';
-    html += t(COMMON.bizNo) + ': [사업자등록번호 - 확보 필요]<br>';
-    // [확인 필요] 대표전화 031-804-9385 는 공고상 추정치 — 클라이언트 확인 후 확정
-    html += t(COMMON.tel) + ': ' + t(COMMON.telVal) + ' &nbsp;|&nbsp; ' + t(COMMON.fax) + ': [팩스번호 - 확보 필요] &nbsp;|&nbsp; ' + t(COMMON.email) + ': <a href="mailto:blocxinc@gmail.com">blocxinc@gmail.com</a>';
+    // 대표자/사업자등록번호/팩스/상세주소는 킥오프에서 확보 후 이 블록에 추가 (미확인 정보는 표기하지 않음)
+    html += t(COMMON.addr) + ': ' + t(COMMON.addrVal) + '<br>';
+    html += t(COMMON.tel) + ': <a href="tel:0318049385">031-804-9385</a> &nbsp;|&nbsp; ' + t(COMMON.email) + ': <a href="mailto:blocxinc@gmail.com">blocxinc@gmail.com</a>';
     html += '</address>';
     // 통신판매업 신고번호: 판매행위(결제 기능)가 있는 경우에만 표기 — 현재 소개형 사이트로 생략
     html += '<p class="copyright">© 2026 BLOCX INC. All rights reserved.</p>';
