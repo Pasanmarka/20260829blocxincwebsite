@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>견적문의 | 주식회사 브록스</title>
+  <meta name="description" content="주식회사 브록스 견적문의 페이지입니다. 전열교환기·공기순환기·환기시스템 도입을 위한 견적을 온라인으로 요청하실 수 있습니다.">
+  <link rel="canonical" href="https://20260829blocxincwebsite.pages.dev/support/estimate.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="견적문의 | 주식회사 브록스">
+  <meta property="og:description" content="전열교환기·공기순환기·환기시스템 도입을 위한 견적을 온라인으로 요청하실 수 있습니다.">
+  <meta property="og:url" content="https://20260829blocxincwebsite.pages.dev/support/estimate.html">
+  <meta property="og:image" content="https://20260829blocxincwebsite.pages.dev/assets/img/main-poster.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="sub" data-page="/support/estimate.html">
+  <div id="header"></div>
+  <div id="page-top"></div>
+
+  <div class="sub-layout">
+    <aside id="lnb" aria-label="고객지원 하위 메뉴"></aside>
+
+    <main id="content" class="sub-content">
+      <h2 class="content-title" data-i18n="page.title">견적문의</h2>
+
+      <p data-i18n="est.intro.p1">전열교환기, 공기순환기, 환기시스템 및 부속자재 도입을 검토 중이시라면 아래 양식으로 견적을 요청해 주시기 바랍니다. 접수된 내용은 담당자가 확인한 뒤 기재해 주신 연락처 또는 이메일로 회신해 드립니다.</p>
+
+      <div class="notice-box">
+        <strong data-i18n="est.notice.t">안내</strong><br>
+        <span data-i18n="est.notice.d">설치 장소·규모·용도에 따라 적합한 제품과 견적 내용이 달라질 수 있으므로, 문의내용에 현장 조건을 함께 적어 주시면 보다 정확한 안내가 가능합니다. 급하신 경우 대표전화 031-804-9385 [확인 필요] 또는 이메일(blocxinc@gmail.com)로 문의해 주시기 바랍니다.</span>
+      </div>
+
+      <h3 data-i18n="est.form.title">견적 요청서 작성</h3>
+      <form class="form validate-form" method="POST" enctype="multipart/form-data" action="[폼 엔드포인트 - Formspree/Netlify Forms 등 킥오프 결정]">
+        <div class="form-row">
+          <label for="est-company"><span data-i18n="est.f.company">회사명</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="est-company" name="company" required autocomplete="organization">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="est-manager"><span data-i18n="est.f.manager">담당자명</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="est-manager" name="manager" required autocomplete="name">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="est-phone"><span data-i18n="est.f.phone">연락처</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="est-phone" name="phone" required autocomplete="tel">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="est-email"><span data-i18n="est.f.email">이메일</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="est-email" name="email" required autocomplete="email">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="est-product"><span data-i18n="est.f.product">관심제품</span> <span class="req" aria-hidden="true">*</span></label>
+          <select id="est-product" name="product" required>
+            <option value="" data-i18n="est.f.product.o0">선택하세요</option>
+            <option value="erv" data-i18n="est.f.product.o1">전열교환기</option>
+            <option value="circulator" data-i18n="est.f.product.o2">공기순환기</option>
+            <option value="system" data-i18n="est.f.product.o3">환기시스템·부속자재</option>
+            <option value="etc" data-i18n="est.f.product.o4">기타</option>
+          </select>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="est-region"><span data-i18n="est.f.region">설치예정지역</span></label>
+          <input type="text" id="est-region" name="region">
+        </div>
+
+        <div class="form-row">
+          <label for="est-qty"><span data-i18n="est.f.qty">수량/규모</span></label>
+          <input type="text" id="est-qty" name="quantity">
+        </div>
+
+        <div class="form-row">
+          <label for="est-message"><span data-i18n="est.f.message">문의내용</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="est-message" name="message" required></textarea>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="est-file"><span data-i18n="est.f.file">파일첨부 (선택) — 도면·사양서 등 참고자료</span></label>
+          <input type="file" id="est-file" name="attachment">
+        </div>
+
+        <div class="hp-field" aria-hidden="true"><label>웹사이트<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="privacy-consent">
+          <h4 data-i18n="est.priv.title">개인정보 수집·이용 동의</h4>
+          <p data-i18n="est.priv.law">개인정보 보호법 제15조제2항 및 제22조제1항에 따라 아래 사항을 안내드립니다.</p>
+          <ol>
+            <li data-i18n="est.priv.i1">수집 항목: 회사명, 담당자명, 연락처, 이메일</li>
+            <li data-i18n="est.priv.i2">수집·이용 목적: 문의 접수 및 회신, 견적 제공</li>
+            <li data-i18n="est.priv.i3">보유·이용 기간: 목적 달성 후 [3년 - 킥오프 확정] 또는 파기 요청 시까지</li>
+            <li data-i18n="est.priv.i4">동의 거부 권리: 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 동의하지 않으실 경우 견적문의 접수가 제한될 수 있습니다.</li>
+          </ol>
+          <p><a href="/privacy.html" data-i18n="est.priv.link">개인정보처리방침 전문 보기</a></p>
+          <div class="form-row">
+            <label class="consent-check" for="est-agree">
+              <input type="checkbox" id="est-agree" name="privacy_agree" required>
+              <span data-i18n="est.f.agree">개인정보 수집·이용에 동의합니다.</span> <span class="req" aria-hidden="true">*</span>
+            </label>
+            <span class="form-error"></span>
+          </div>
+        </div>
+
+        <p class="endpoint-note" style="display:none"></p>
+        <button type="submit" class="btn btn-primary" data-i18n="est.f.submit">견적문의 접수</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script type="application/json" id="page-i18n">
+  {
+    "en": {
+      "meta.title": "Request a Quote | BLOCX INC.",
+      "page.title": "Request a Quote",
+      "est.intro.p1": "If you are considering energy recovery ventilators, air circulators, or ventilation systems and accessories, please request a quote using the form below. Once received, our staff will review your inquiry and reply to the contact number or email address you provide.",
+      "est.notice.t": "Notice",
+      "est.notice.d": "The most suitable product and quotation may vary depending on the installation site, scale, and purpose, so including site conditions in your message helps us respond more accurately. For urgent matters, please contact us at +82-31-804-9385 [To be confirmed] or by email (blocxinc@gmail.com).",
+      "est.form.title": "Quote Request Form",
+      "est.f.company": "Company Name",
+      "est.f.manager": "Contact Person",
+      "est.f.phone": "Phone",
+      "est.f.email": "Email",
+      "est.f.product": "Product of Interest",
+      "est.f.product.o0": "Please select",
+      "est.f.product.o1": "Energy Recovery Ventilator",
+      "est.f.product.o2": "Air Circulator",
+      "est.f.product.o3": "Ventilation Systems & Parts",
+      "est.f.product.o4": "Other",
+      "est.f.region": "Installation Area",
+      "est.f.qty": "Quantity / Scale",
+      "est.f.message": "Inquiry Details",
+      "est.f.file": "Attachment (optional) — drawings, specifications, etc.",
+      "est.priv.title": "Consent to Collection and Use of Personal Information",
+      "est.priv.law": "In accordance with Articles 15(2) and 22(1) of the Personal Information Protection Act of Korea, we inform you of the following.",
+      "est.priv.i1": "Items collected: company name, contact person, phone number, email address",
+      "est.priv.i2": "Purpose of collection and use: receiving and responding to inquiries, providing quotations",
+      "est.priv.i3": "Retention and use period: [3 years - TBD] after the purpose is fulfilled, or until a deletion request is made",
+      "est.priv.i4": "Right to refuse: you may refuse to consent to the collection and use of your personal information; however, if you do not consent, submission of your quote request may be restricted.",
+      "est.priv.link": "View the full Privacy Policy",
+      "est.f.agree": "I agree to the collection and use of my personal information.",
+      "est.f.submit": "Submit Quote Request"
+    },
+    "zh": {
+      "meta.title": "报价咨询 | BLOCX株式会社",
+      "page.title": "报价咨询",
+      "est.intro.p1": "如您正在考虑引进全热交换器、空气循环机、通风系统及配件，请通过以下表格申请报价。我们的负责人确认咨询内容后，将通过您填写的联系电话或电子邮件回复您。",
+      "est.notice.t": "提示",
+      "est.notice.d": "适合的产品及报价内容可能因安装场所、规模和用途而异，如在咨询内容中一并注明现场条件，我们可以为您提供更准确的答复。如有急事，请拨打代表电话 +82-31-804-9385 [待确认] 或发送电子邮件（blocxinc@gmail.com）咨询。",
+      "est.form.title": "填写报价申请表",
+      "est.f.company": "公司名称",
+      "est.f.manager": "负责人姓名",
+      "est.f.phone": "联系电话",
+      "est.f.email": "电子邮件",
+      "est.f.product": "感兴趣的产品",
+      "est.f.product.o0": "请选择",
+      "est.f.product.o1": "全热交换器",
+      "est.f.product.o2": "空气循环机",
+      "est.f.product.o3": "通风系统·配件",
+      "est.f.product.o4": "其他",
+      "est.f.region": "预计安装地区",
+      "est.f.qty": "数量/规模",
+      "est.f.message": "咨询内容",
+      "est.f.file": "附件（可选）— 图纸、规格书等参考资料",
+      "est.priv.title": "个人信息收集·使用同意",
+      "est.priv.law": "根据韩国《个人信息保护法》第15条第2款及第22条第1款，特此告知以下事项。",
+      "est.priv.i1": "收集项目：公司名称、负责人姓名、联系电话、电子邮件",
+      "est.priv.i2": "收集·使用目的：受理及回复咨询、提供报价",
+      "est.priv.i3": "保留·使用期限：目的达成后 [3年 - 待确认] 或至提出删除请求为止",
+      "est.priv.i4": "拒绝同意的权利：您有权拒绝同意收集和使用个人信息；如不同意，报价咨询的受理可能会受到限制。",
+      "est.priv.link": "查看隐私政策全文",
+      "est.f.agree": "本人同意收集和使用个人信息。",
+      "est.f.submit": "提交报价咨询"
+    },
+    "ja": {
+      "meta.title": "お見積り | 株式会社BLOCX",
+      "page.title": "お見積り",
+      "est.intro.p1": "全熱交換器、空気循環機、換気システムおよび部材の導入をご検討中でしたら、下記のフォームよりお見積りをご依頼ください。受け付けた内容は担当者が確認のうえ、ご記入いただいた連絡先またはメールアドレスへご返信いたします。",
+      "est.notice.t": "ご案内",
+      "est.notice.d": "設置場所・規模・用途によって最適な製品やお見積り内容が異なる場合がありますので、お問い合わせ内容に現場条件をあわせてご記入いただくと、より正確なご案内が可能です。お急ぎの場合は代表電話 +82-31-804-9385 [確認中] またはメール（blocxinc@gmail.com）にてお問い合わせください。",
+      "est.form.title": "お見積り依頼フォーム",
+      "est.f.company": "会社名",
+      "est.f.manager": "ご担当者名",
+      "est.f.phone": "お電話番号",
+      "est.f.email": "メールアドレス",
+      "est.f.product": "ご関心の製品",
+      "est.f.product.o0": "選択してください",
+      "est.f.product.o1": "全熱交換器",
+      "est.f.product.o2": "空気循環機",
+      "est.f.product.o3": "換気システム・部材",
+      "est.f.product.o4": "その他",
+      "est.f.region": "設置予定地域",
+      "est.f.qty": "数量・規模",
+      "est.f.message": "お問い合わせ内容",
+      "est.f.file": "添付ファイル（任意）— 図面・仕様書などの参考資料",
+      "est.priv.title": "個人情報の収集・利用に関する同意",
+      "est.priv.law": "韓国個人情報保護法第15条第2項および第22条第1項に基づき、以下の事項をご案内いたします。",
+      "est.priv.i1": "収集項目：会社名、ご担当者名、お電話番号、メールアドレス",
+      "est.priv.i2": "収集・利用目的：お問い合わせの受付および回答、お見積りのご提供",
+      "est.priv.i3": "保有・利用期間：目的達成後 [3年 - 確定待ち] または削除のご要請まで",
+      "est.priv.i4": "同意拒否の権利：お客様は個人情報の収集・利用への同意を拒否する権利があります。ただし、同意いただけない場合、お見積りのご依頼の受付が制限されることがあります。",
+      "est.priv.link": "プライバシーポリシー全文を見る",
+      "est.f.agree": "個人情報の収集・利用に同意します。",
+      "est.f.submit": "お見積りを依頼する"
+    }
+  }
+  </script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

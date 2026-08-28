@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <rect width="900" height="600" fill="#fff"/>
+  <circle cx="450" cy="300" r="150" fill="#cd2e3a"/>
+  <path d="M300 300a150 150 0 0 0 300 0 75 75 0 0 0-150 0 75 75 0 0 1-150 0z" fill="#0047a0"/>
+  <g fill="#000">
+    <g transform="translate(180,145) rotate(-56)">
+      <rect x="-75" y="-40" width="150" height="24"/><rect x="-75" y="-12" width="150" height="24"/><rect x="-75" y="16" width="150" height="24"/>
+    </g>
+    <g transform="translate(720,455) rotate(-56)">
+      <rect x="-75" y="-40" width="150" height="24"/><rect x="-75" y="-12" width="66" height="24"/><rect x="9" y="-12" width="66" height="24"/><rect x="-75" y="16" width="150" height="24"/>
+    </g>
+    <g transform="translate(720,145) rotate(56)">
+      <rect x="-75" y="-40" width="66" height="24"/><rect x="9" y="-40" width="66" height="24"/><rect x="-75" y="-12" width="150" height="24"/><rect x="-75" y="16" width="66" height="24"/><rect x="9" y="16" width="66" height="24"/>
+    </g>
+    <g transform="translate(180,455) rotate(56)">
+      <rect x="-75" y="-40" width="66" height="24"/><rect x="9" y="-40" width="66" height="24"/><rect x="-75" y="-12" width="66" height="24"/><rect x="9" y="-12" width="66" height="24"/><rect x="-75" y="16" width="66" height="24"/><rect x="9" y="16" width="66" height="24"/>
+    </g>
+  </g>
+</svg>

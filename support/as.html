@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A/S문의 | 주식회사 브록스</title>
+  <meta name="description" content="주식회사 브록스 A/S문의 페이지입니다. 전열교환기·공기순환기 등 제품 사용 중 발생한 불편사항이나 점검·수리 요청을 온라인으로 접수하실 수 있습니다.">
+  <link rel="canonical" href="https://20260829blocxincwebsite.pages.dev/support/as.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A/S문의 | 주식회사 브록스">
+  <meta property="og:description" content="제품 사용 중 발생한 불편사항이나 점검·수리 요청을 온라인으로 접수하실 수 있습니다.">
+  <meta property="og:url" content="https://20260829blocxincwebsite.pages.dev/support/as.html">
+  <meta property="og:image" content="https://20260829blocxincwebsite.pages.dev/assets/img/main-poster.jpg">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="sub" data-page="/support/as.html">
+  <div id="header"></div>
+  <div id="page-top"></div>
+
+  <div class="sub-layout">
+    <aside id="lnb" aria-label="고객지원 하위 메뉴"></aside>
+
+    <main id="content" class="sub-content">
+      <h2 class="content-title" data-i18n="page.title">A/S문의</h2>
+
+      <p data-i18n="as.intro.p1">제품 사용 중 불편사항이나 점검·수리가 필요한 사항이 있으시면 아래 양식으로 A/S를 접수해 주시기 바랍니다. 증상을 구체적으로 적어 주실수록 신속한 상담이 가능합니다.</p>
+
+      <div class="notice-box">
+        <strong data-i18n="as.notice.t">접수 안내</strong><br>
+        <span data-i18n="as.notice.d">A/S 접수 후 담당자가 확인하여 순차적으로 연락드립니다. 접수 순서에 따라 연락까지 다소 시간이 걸릴 수 있는 점 양해 부탁드립니다. 긴급한 경우 대표전화 031-804-9385 [확인 필요]로 문의해 주시기 바랍니다.</span>
+      </div>
+
+      <h3 data-i18n="as.form.title">A/S 접수하기</h3>
+      <form class="form validate-form" method="POST" enctype="multipart/form-data" action="[폼 엔드포인트 - Formspree/Netlify Forms 등 킥오프 결정]">
+        <div class="form-row">
+          <label for="as-name"><span data-i18n="as.f.name">성함</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="as-name" name="name" required autocomplete="name">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="as-phone"><span data-i18n="as.f.phone">연락처</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="as-phone" name="phone" required autocomplete="tel">
+          <span class="form-error"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="as-model"><span data-i18n="as.f.model">제품명/모델</span></label>
+          <input type="text" id="as-model" name="model">
+        </div>
+
+        <div class="form-row">
+          <label for="as-purchase"><span data-i18n="as.f.purchase">구입시기</span></label>
+          <input type="text" id="as-purchase" name="purchase_date">
+        </div>
+
+        <div class="form-row">
+          <label for="as-symptom"><span data-i18n="as.f.symptom">증상내용</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="as-symptom" name="symptom" required></textarea>
+          <span class="form-error"></span>
+        </div>
+
+        <div class="hp-field" aria-hidden="true"><label>웹사이트<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="privacy-consent">
+          <h4 data-i18n="as.priv.title">개인정보 수집·이용 동의</h4>
+          <p data-i18n="as.priv.law">개인정보 보호법 제15조제2항 및 제22조제1항에 따라 아래 사항을 안내드립니다.</p>
+          <ol>
+            <li data-i18n="as.priv.i1">수집 항목: 성함, 연락처</li>
+            <li data-i18n="as.priv.i2">수집·이용 목적: A/S 문의 접수 및 회신, 서비스 처리</li>
+            <li data-i18n="as.priv.i3">보유·이용 기간: 목적 달성 후 [3년 - 킥오프 확정] 또는 파기 요청 시까지</li>
+            <li data-i18n="as.priv.i4">동의 거부 권리: 귀하는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 동의하지 않으실 경우 A/S 문의 접수가 제한될 수 있습니다.</li>
+          </ol>
+          <p><a href="/privacy.html" data-i18n="as.priv.link">개인정보처리방침 전문 보기</a></p>
+          <div class="form-row">
+            <label class="consent-check" for="as-agree">
+              <input type="checkbox" id="as-agree" name="privacy_agree" required>
+              <span data-i18n="as.f.agree">개인정보 수집·이용에 동의합니다.</span> <span class="req" aria-hidden="true">*</span>
+            </label>
+            <span class="form-error"></span>
+          </div>
+        </div>
+
+        <p class="endpoint-note" style="display:none"></p>
+        <button type="submit" class="btn btn-primary" data-i18n="as.f.submit">A/S 접수</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="footer"></div>
+
+  <script type="application/json" id="page-i18n">
+  {
+    "en": {
+      "meta.title": "After-Sales Service | BLOCX INC.",
+      "page.title": "After-Sales Service",
+      "as.intro.p1": "If you experience any issues while using our products or need an inspection or repair, please submit a service request using the form below. The more specifically you describe the symptoms, the faster we can assist you.",
+      "as.notice.t": "How Requests Are Handled",
+      "as.notice.d": "After your request is received, our staff will review it and contact you in the order received. Please understand that it may take some time before we reach you. For urgent matters, please call us at +82-31-804-9385 [To be confirmed].",
+      "as.form.title": "Submit a Service Request",
+      "as.f.name": "Name",
+      "as.f.phone": "Phone",
+      "as.f.model": "Product / Model",
+      "as.f.purchase": "Date of Purchase",
+      "as.f.symptom": "Description of Symptoms",
+      "as.priv.title": "Consent to Collection and Use of Personal Information",
+      "as.priv.law": "In accordance with Articles 15(2) and 22(1) of the Personal Information Protection Act of Korea, we inform you of the following.",
+      "as.priv.i1": "Items collected: name, phone number",
+      "as.priv.i2": "Purpose of collection and use: receiving and responding to service inquiries, handling service requests",
+      "as.priv.i3": "Retention and use period: [3 years - TBD] after the purpose is fulfilled, or until a deletion request is made",
+      "as.priv.i4": "Right to refuse: you may refuse to consent to the collection and use of your personal information; however, if you do not consent, submission of your service request may be restricted.",
+      "as.priv.link": "View the full Privacy Policy",
+      "as.f.agree": "I agree to the collection and use of my personal information.",
+      "as.f.submit": "Submit Service Request"
+    },
+    "zh": {
+      "meta.title": "售后服务 | BLOCX株式会社",
+      "page.title": "售后服务",
+      "as.intro.p1": "在使用产品的过程中如有任何不便，或需要检查、维修，请通过以下表格申请售后服务。症状描述越具体，我们越能为您提供快速的咨询服务。",
+      "as.notice.t": "受理提示",
+      "as.notice.d": "售后申请受理后，负责人将确认内容并按受理顺序与您联系。根据受理顺序，联系可能需要一些时间，敬请谅解。如情况紧急，请拨打代表电话 +82-31-804-9385 [待确认] 咨询。",
+      "as.form.title": "申请售后服务",
+      "as.f.name": "姓名",
+      "as.f.phone": "联系电话",
+      "as.f.model": "产品名称/型号",
+      "as.f.purchase": "购买时间",
+      "as.f.symptom": "故障症状",
+      "as.priv.title": "个人信息收集·使用同意",
+      "as.priv.law": "根据韩国《个人信息保护法》第15条第2款及第22条第1款，特此告知以下事项。",
+      "as.priv.i1": "收集项目：姓名、联系电话",
+      "as.priv.i2": "收集·使用目的：受理及回复售后咨询、处理服务事项",
+      "as.priv.i3": "保留·使用期限：目的达成后 [3年 - 待确认] 或至提出删除请求为止",
+      "as.priv.i4": "拒绝同意的权利：您有权拒绝同意收集和使用个人信息；如不同意，售后咨询的受理可能会受到限制。",
+      "as.priv.link": "查看隐私政策全文",
+      "as.f.agree": "本人同意收集和使用个人信息。",
+      "as.f.submit": "提交售后申请"
+    },
+    "ja": {
+      "meta.title": "アフターサービス | 株式会社BLOCX",
+      "page.title": "アフターサービス",
+      "as.intro.p1": "製品のご使用中に不具合がある場合や、点検・修理が必要な場合は、下記のフォームよりアフターサービスをお申し込みください。症状を具体的にご記入いただくほど、迅速なご相談が可能です。",
+      "as.notice.t": "受付のご案内",
+      "as.notice.d": "アフターサービスの受付後、担当者が内容を確認のうえ、受付順にご連絡いたします。受付状況によりご連絡までお時間をいただく場合がございますので、あらかじめご了承ください。お急ぎの場合は代表電話 +82-31-804-9385 [確認中] までお問い合わせください。",
+      "as.form.title": "アフターサービスのお申し込み",
+      "as.f.name": "お名前",
+      "as.f.phone": "お電話番号",
+      "as.f.model": "製品名・型番",
+      "as.f.purchase": "ご購入時期",
+      "as.f.symptom": "症状の内容",
+      "as.priv.title": "個人情報の収集・利用に関する同意",
+      "as.priv.law": "韓国個人情報保護法第15条第2項および第22条第1項に基づき、以下の事項をご案内いたします。",
+      "as.priv.i1": "収集項目：お名前、お電話番号",
+      "as.priv.i2": "収集・利用目的：アフターサービスに関するお問い合わせの受付および回答、サービス対応",
+      "as.priv.i3": "保有・利用期間：目的達成後 [3年 - 確定待ち] または削除のご要請まで",
+      "as.priv.i4": "同意拒否の権利：お客様は個人情報の収集・利用への同意を拒否する権利があります。ただし、同意いただけない場合、アフターサービスの受付が制限されることがあります。",
+      "as.priv.link": "プライバシーポリシー全文を見る",
+      "as.f.agree": "個人情報の収集・利用に同意します。",
+      "as.f.submit": "アフターサービスを申し込む"
+    }
+  }
+  </script>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
