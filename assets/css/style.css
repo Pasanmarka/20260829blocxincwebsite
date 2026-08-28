@@ -405,6 +405,25 @@ body.sub { padding-top: var(--header-h); }
 .consent-check { display: flex; align-items: center; gap: 10px; margin-top: var(--sp-2); color: var(--c-dark); font-weight: 600; }
 .consent-check input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--c-primary); }
 
+/* 온라인 견적서 빌더 */
+.quote-builder { border: 1px solid var(--c-line); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--sp-3); margin-bottom: var(--sp-6); }
+.quote-builder .data-table input[type="number"] { width: 90px; padding: 8px 10px; border: 1px solid #C9D2DD; border-radius: var(--radius-sm); font: inherit; }
+.quote-builder .data-table input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--c-primary); }
+.quote-error { display: none; color: var(--c-danger); font-size: 14px; margin-top: var(--sp-1); }
+
+/* PDF 캡처용 견적서 문서 (화면 밖 렌더) */
+#quote-doc {
+  position: absolute; left: -10000px; top: 0; width: 794px; background: #fff; color: #1F2937;
+  padding: 48px 56px; font-size: 14px; line-height: 1.6;
+}
+#quote-doc h1 { font-size: 26px; letter-spacing: 8px; text-align: center; margin-bottom: 8px; }
+#quote-doc .qd-line { border-top: 2px solid #1F2937; margin: 16px 0 20px; }
+#quote-doc table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#quote-doc th, #quote-doc td { border: 1px solid #9AA4B2; padding: 8px 10px; text-align: left; }
+#quote-doc thead th { background: #EEF2F7; }
+#quote-doc .qd-meta { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 16px; font-size: 13px; }
+#quote-doc .qd-foot { margin-top: 24px; font-size: 12px; color: #4B5563; }
+
 /* honeypot (봇 유인용 숨김 필드) — display:none 대신 시각적 숨김 */
 .hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
 

@@ -33,6 +33,29 @@
         <span data-i18n="est.notice.d">설치 장소·규모·용도에 따라 적합한 제품과 견적 내용이 달라질 수 있으므로, 문의내용에 현장 조건을 함께 적어 주시면 보다 정확한 안내가 가능합니다. 급하신 경우 대표전화 031-804-9385 또는 이메일(blocxinc@gmail.com)로 문의해 주시기 바랍니다.</span>
       </div>
 
+      <h3 data-i18n="est.q.title">온라인 견적서 만들기</h3>
+      <p data-i18n="est.q.p1">필요한 품목을 선택하고 수량을 입력한 뒤 아래 버튼을 누르면 견적서 PDF가 바로 다운로드됩니다. 단가·납기 등 세부 조건은 담당자가 확인 후 회신드립니다.</p>
+      <div class="quote-builder">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width:64px" data-i18n="est.q.sel">선택</th>
+                <th scope="col" data-i18n="est.q.item">품목</th>
+                <th scope="col" style="width:110px" data-i18n="est.q.qty">수량</th>
+              </tr>
+            </thead>
+            <tbody id="quote-items"></tbody>
+          </table>
+        </div>
+        <div class="form-row" style="margin-top: 16px;">
+          <label for="quote-customer" data-i18n="est.q.customer">수신자 (회사명 또는 성함) — 견적서에 표기됩니다 (선택)</label>
+          <input type="text" id="quote-customer" autocomplete="organization">
+        </div>
+        <button type="button" id="quote-download" class="btn btn-primary" data-i18n="est.q.btn">견적 제출하기 (PDF 다운로드)</button>
+        <p class="quote-error" id="quote-err" data-i18n="est.q.err">품목을 1개 이상 선택해 주세요.</p>
+      </div>
+
       <h3 data-i18n="est.form.title">견적 요청서 작성</h3>
       <form class="form validate-form" method="POST" enctype="multipart/form-data" action="[폼 엔드포인트 - Formspree/Netlify Forms 등 킥오프 결정]">
         <div class="form-row">
@@ -121,6 +144,38 @@
 
   <div id="footer"></div>
 
+  <!-- PDF 캡처용 견적서 문서 (화면 밖 렌더 — html2canvas가 캡처) -->
+  <div id="quote-doc" aria-hidden="true">
+    <h1>견 적 서</h1>
+    <div class="qd-line"></div>
+    <div class="qd-meta">
+      <div>
+        <div id="qd-customer" style="font-size:16px; font-weight:700;">고객 귀중</div>
+        <div style="margin-top:6px;">아래와 같이 견적합니다.</div>
+      </div>
+      <div style="text-align:right;">
+        <div>견적일자: <span id="qd-date"></span></div>
+        <div style="margin-top:6px;"><strong>주식회사 브록스 (BLOCX INC.)</strong></div>
+        <div>경기도 김포시 사우중로 1</div>
+        <div>Tel. 031-804-9385 · blocxinc@gmail.com</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr><th style="width:36px; text-align:center;">No.</th><th>품목</th><th style="width:56px; text-align:center;">수량</th><th style="width:104px; text-align:right;">단가</th><th style="width:118px; text-align:right;">금액</th></tr>
+      </thead>
+      <tbody id="qd-rows"></tbody>
+      <tfoot>
+        <tr><th colspan="4" style="text-align:right;">합계</th><th style="text-align:right;" id="qd-total"></th></tr>
+      </tfoot>
+    </table>
+    <div class="qd-foot">
+      · 본 견적서는 온라인에서 자동 생성된 참고용 견적으로, 단가·납기 등 세부 조건은 담당자 확인 후 확정됩니다.<br>
+      · 유효기간: 견적일로부터 30일 · 부가세 별도<br>
+      · 문의: 031-804-9385 · blocxinc@gmail.com
+    </div>
+  </div>
+
   <script type="application/json" id="page-i18n">
   {
     "en": {
@@ -129,6 +184,14 @@
       "est.intro.p1": "If you are considering energy recovery ventilators, air circulators, or ventilation systems and accessories, please request a quote using the form below. Once received, our staff will review your inquiry and reply to the contact number or email address you provide.",
       "est.notice.t": "Notice",
       "est.notice.d": "The most suitable product and quotation may vary depending on the installation site, scale, and purpose, so including site conditions in your message helps us respond more accurately. For urgent matters, please contact us at +82-31-804-9385 or by email (blocxinc@gmail.com).",
+      "est.q.title": "Create an Online Quote",
+      "est.q.p1": "Select the items you need, enter quantities, and press the button below to download a quote PDF instantly. Unit prices and delivery terms will be confirmed by our staff.",
+      "est.q.sel": "Select",
+      "est.q.item": "Item",
+      "est.q.qty": "Qty",
+      "est.q.customer": "Recipient (company or name) — shown on the quote (optional)",
+      "est.q.btn": "Submit Quote (Download PDF)",
+      "est.q.err": "Please select at least one item.",
       "est.form.title": "Quote Request Form",
       "est.f.company": "Company Name",
       "est.f.manager": "Contact Person",
@@ -160,6 +223,14 @@
       "est.intro.p1": "如您正在考虑引进全热交换器、空气循环机、通风系统及配件，请通过以下表格申请报价。我们的负责人确认咨询内容后，将通过您填写的联系电话或电子邮件回复您。",
       "est.notice.t": "提示",
       "est.notice.d": "适合的产品及报价内容可能因安装场所、规模和用途而异，如在咨询内容中一并注明现场条件，我们可以为您提供更准确的答复。如有急事，请拨打代表电话 +82-31-804-9385 或发送电子邮件（blocxinc@gmail.com）咨询。",
+      "est.q.title": "在线生成报价单",
+      "est.q.p1": "选择所需品目并输入数量后，点击下方按钮即可立即下载报价单PDF。单价及交货期等具体条件将由负责人确认后回复。",
+      "est.q.sel": "选择",
+      "est.q.item": "品目",
+      "est.q.qty": "数量",
+      "est.q.customer": "收件方（公司名称或姓名）— 将显示在报价单上（可选）",
+      "est.q.btn": "提交报价（下载PDF）",
+      "est.q.err": "请至少选择1个品目。",
       "est.form.title": "填写报价申请表",
       "est.f.company": "公司名称",
       "est.f.manager": "负责人姓名",
@@ -191,6 +262,14 @@
       "est.intro.p1": "全熱交換器、空気循環機、換気システムおよび部材の導入をご検討中でしたら、下記のフォームよりお見積りをご依頼ください。受け付けた内容は担当者が確認のうえ、ご記入いただいた連絡先またはメールアドレスへご返信いたします。",
       "est.notice.t": "ご案内",
       "est.notice.d": "設置場所・規模・用途によって最適な製品やお見積り内容が異なる場合がありますので、お問い合わせ内容に現場条件をあわせてご記入いただくと、より正確なご案内が可能です。お急ぎの場合は代表電話 +82-31-804-9385 またはメール（blocxinc@gmail.com）にてお問い合わせください。",
+      "est.q.title": "オンライン見積書の作成",
+      "est.q.p1": "必要な品目を選択して数量を入力し、下のボタンを押すと見積書PDFがすぐにダウンロードされます。単価・納期などの詳細条件は担当者が確認のうえご回答いたします。",
+      "est.q.sel": "選択",
+      "est.q.item": "品目",
+      "est.q.qty": "数量",
+      "est.q.customer": "宛先（会社名またはお名前）— 見積書に表記されます（任意）",
+      "est.q.btn": "見積を提出する（PDFダウンロード）",
+      "est.q.err": "品目を1つ以上選択してください。",
       "est.form.title": "お見積り依頼フォーム",
       "est.f.company": "会社名",
       "est.f.manager": "ご担当者名",
@@ -219,5 +298,8 @@
   }
   </script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/vendor/html2canvas.min.js" defer></script>
+  <script src="/assets/js/vendor/jspdf.umd.min.js" defer></script>
+  <script src="/assets/js/quote.js" defer></script>
 </body>
 </html>

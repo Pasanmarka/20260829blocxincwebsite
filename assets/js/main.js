@@ -90,10 +90,10 @@
     telDisplay: { ko: '031-804-9385', en: '+82-31-804-9385', zh: '+82-31-804-9385', ja: '+82-31-804-9385' },
     email: { ko: '이메일', en: 'Email', zh: '电子邮件', ja: 'メール' },
     addrVal: {
-      ko: '경기도 김포시',
-      en: 'Gimpo-si, Gyeonggi-do, Republic of Korea',
-      zh: '韩国京畿道金浦市',
-      ja: '韓国京畿道金浦市'
+      ko: '경기도 김포시 사우중로 1',
+      en: '1, Sau-jungno, Gimpo-si, Gyeonggi-do, Republic of Korea',
+      zh: '韩国京畿道金浦市沙隅中路1',
+      ja: '韓国京畿道金浦市サウ中路1'
     },
     navMain: { ko: '주 메뉴', en: 'Main menu', zh: '主菜单', ja: 'メインメニュー' },
     navLoc: { ko: '현재 위치', en: 'You are here', zh: '当前位置', ja: '現在位置' },
