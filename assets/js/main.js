@@ -313,10 +313,11 @@
     var btn = document.getElementById('video-toggle');
     if (!video || !btn) return;
     // 로드 실패 시 poster 배경 유지 (video 요소에 poster 배경이 CSS로 깔려 있음)
-    // 브라우저는 마지막 <source>까지 실패했을 때 그 source에 error를 발생시킴 → 전체에 바인딩
+    // 중간 <source> 실패는 브라우저가 다음 소스로 넘어가므로, "마지막" source의 error만 전체 실패로 간주
     function onFail() { video.style.display = 'none'; btn.style.display = 'none'; }
-    video.addEventListener('error', onFail, true);
-    video.querySelectorAll('source').forEach(function (s) { s.addEventListener('error', onFail); });
+    var sources = video.querySelectorAll('source');
+    if (sources.length) sources[sources.length - 1].addEventListener('error', onFail);
+    else video.addEventListener('error', onFail);
     function sync() {
       var paused = video.paused;
       btn.textContent = paused ? '▶' : '❚❚';
