@@ -161,7 +161,7 @@ body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
 body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- 4. 메인: 풀스크린 배경 비디오 ---------- */
-body.home { overflow: hidden; height: 100vh; height: 100dvh; }
+body.home { overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
 
 .hero-video {
   position: fixed; top: 0; left: 0; width: 100vw;
@@ -179,7 +179,7 @@ body.home { overflow: hidden; height: 100vh; height: 100dvh; }
   background: linear-gradient(180deg, rgba(8, 20, 40, .45) 0%, rgba(8, 20, 40, .55) 100%);
 }
 .hero-content {
-  position: relative; z-index: 1; height: 100vh; height: 100dvh;
+  position: relative; z-index: 1; flex: 1 1 auto; min-height: 0;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; color: #fff; padding: 0 var(--sp-3);
 }
@@ -188,7 +188,7 @@ body.home { overflow: hidden; height: 100vh; height: 100dvh; }
 .hero-cta { margin-top: var(--sp-6); display: flex; gap: var(--sp-2); flex-wrap: wrap; justify-content: center; }
 
 .video-toggle {
-  position: fixed; right: var(--sp-3); bottom: var(--sp-3); z-index: 5;
+  position: absolute; right: var(--sp-3); bottom: var(--sp-3); z-index: 5;
   width: 48px; height: 48px; border-radius: 50%;
   background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .5);
   color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center;
@@ -196,13 +196,6 @@ body.home { overflow: hidden; height: 100vh; height: 100dvh; }
 }
 .video-toggle:hover { background: rgba(255, 255, 255, .32); }
 
-/* 메인 좌하단 개인정보처리방침 링크 (메인은 푸터 미노출이므로 별도 배치) */
-.home-privacy-link {
-  position: fixed; left: var(--sp-3); bottom: var(--sp-3); z-index: 5;
-  color: rgba(255, 255, 255, .85); font-size: 13px; text-decoration: underline;
-  text-underline-offset: 3px; padding: 8px 0; min-height: 44px; display: inline-flex; align-items: center;
-}
-.home-privacy-link:hover { color: #fff; }
 
 /* 모션 최소화 선호 시: 비디오 숨기고 poster 폴백 노출 */
 @media (prefers-reduced-motion: reduce) {
@@ -303,6 +296,7 @@ body.sub { padding-top: var(--header-h); }
   height: 170px; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, var(--c-bg-light), #E2ECF6); color: var(--c-secondary); font-size: 40px;
 }
+.card .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
 .card .card-body { padding: var(--sp-3); }
 .card .card-body h4 { font-size: 18px; margin-bottom: var(--sp-1); }
 .card .card-body p { font-size: 14px; color: var(--c-gray); }
@@ -422,7 +416,13 @@ body.sub { padding-top: var(--header-h); }
 .site-footer .footer-links a.privacy-link { color: #fff; font-weight: 700; }
 .site-footer address { font-style: normal; line-height: 1.9; }
 .site-footer .copyright { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid #374151; color: #8B93A1; }
-body.home .site-footer { display: none; } /* 메인은 스크롤 없는 단일 화면 — 푸터 미노출 */
+/* 메인: 스크롤 없이 하단에 기업정보 푸터 상시 노출 (반투명 오버레이, 컴팩트) */
+body.home .site-footer {
+  position: relative; z-index: 2; background: rgba(15, 23, 42, .78); font-size: 13px;
+}
+body.home .site-footer .footer-inner { padding: 12px var(--sp-3); }
+body.home .site-footer .footer-links { margin-bottom: 6px; gap: var(--sp-2); }
+body.home .site-footer .copyright { margin-top: 6px; padding-top: 6px; border-top-color: rgba(255, 255, 255, .12); }
 
 /* ---------- 10. 반응형 ---------- */
 @media (max-width: 1023px) {
@@ -478,4 +478,10 @@ body.home .site-footer { display: none; } /* 메인은 스크롤 없는 단일 �
   .page-hero { height: 200px; }
   .hero-cta .btn { width: 100%; }
   .data-table tbody th { width: 120px; }
+
+  /* 모바일 메인 푸터 컴팩트 */
+  body.home .site-footer { font-size: 11px; }
+  body.home .site-footer .footer-inner { padding: 8px var(--sp-2); }
+  body.home .site-footer address { line-height: 1.6; }
+  body.home .site-footer .copyright { display: none; }
 }

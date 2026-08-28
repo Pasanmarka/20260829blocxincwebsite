@@ -19,10 +19,13 @@ python -m http.server 8000
 ## 배포
 
 ```bash
-# Cloudflare Pages (wrangler) — 반드시 git 추적 파일만 담은 클린 디렉터리에서 배포
-# (작업 디렉터리를 직접 배포하면 .gstack/ 등 로컬 도구 파일까지 업로드될 수 있음)
-git checkout-index -a -f --prefix=/tmp/deploy-dist/
-rm /tmp/deploy-dist/.gitignore
+# Cloudflare Pages (wrangler) — 커밋된(HEAD) 파일만 담은 새 디렉터리에서 배포
+# 주의 1: 작업 디렉터리를 직접 배포하면 .gstack/ 등 로컬 도구 파일까지 업로드됨
+# 주의 2: 아래 명령은 Git Bash 기준 (PowerShell에서 /tmp는 다른 경로로 풀림)
+rm -rf /tmp/deploy-dist && mkdir -p /tmp/deploy-dist
+git archive HEAD | tar -x -C /tmp/deploy-dist          # HEAD 기준 — 스테이징/삭제 파일 잔재 없음
+rm -f /tmp/deploy-dist/.gitignore /tmp/deploy-dist/README.md \
+      /tmp/deploy-dist/assets/video/README.txt /tmp/deploy-dist/assets/docs/README.txt   # 내부 문서 비공개
 wrangler pages deploy /tmp/deploy-dist --project-name=20260829blocxincwebsite --branch main
 ```
 

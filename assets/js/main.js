@@ -17,7 +17,8 @@
     { code: 'zh', label: '中文', flag: '/assets/img/flags/cn.svg', htmlLang: 'zh-CN' },
     { code: 'ja', label: '日本語', flag: '/assets/img/flags/jp.svg', htmlLang: 'ja' }
   ];
-  var lang = localStorage.getItem(LANG_KEY) || 'ko';
+  var lang = 'ko';
+  try { lang = localStorage.getItem(LANG_KEY) || 'ko'; } catch (e) { /* 저장소 차단 환경(쿠키 차단 등)에서도 사이트는 동작해야 함 */ }
   if (!LANGS.some(function (l) { return l.code === lang; })) lang = 'ko';
 
   /* ---------- 사이트맵 (GNB/LNB/브레드크럼의 단일 소스) ---------- */
@@ -238,12 +239,17 @@
         if (document.body.classList.contains('nav-open')) {
           document.body.classList.remove('nav-open');
           var tg = document.querySelector('.nav-toggle');
-          if (tg) { tg.setAttribute('aria-expanded', 'false'); tg.focus(); }
+          if (tg) { tg.setAttribute('aria-expanded', 'false'); tg.setAttribute('aria-label', t(COMMON.menuOpen)); tg.focus(); }
         }
-        closeLangMenu();
+        // 언어 메뉴가 열려 있었다면 닫고 포커스를 트리거 버튼으로 복귀
+        if (document.querySelector('.lang-switcher.open')) {
+          closeLangMenu();
+          var lb = document.querySelector('.lang-current');
+          if (lb) lb.focus();
+        }
       });
       document.addEventListener('click', function (e) {
-        var sw = document.querySelector('.lang-switcher');
+        var sw = document.querySelector('.lang-switcher.open'); // 닫혀 있으면 즉시 종료
         if (sw && !sw.contains(e.target)) closeLangMenu();
       });
     }
@@ -307,13 +313,15 @@
   function setLang(code) {
     if (code === lang) { closeLangMenu(); return; }
     lang = code;
-    localStorage.setItem(LANG_KEY, code);
+    try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* 저장 실패해도 이번 세션의 전환은 진행 */ }
     document.body.classList.remove('nav-open'); // 모바일 메뉴가 열린 채 전환 시 상태 불일치 방지
     renderHeader();
     renderSubShell();
     renderFooter();
     applyI18n();
     if (syncVideoLabel) syncVideoLabel(); // 배경영상 토글 aria-label도 현재 언어로 갱신
+    var lb = document.querySelector('.lang-current');
+    if (lb) lb.focus(); // 재렌더로 이전 버튼이 사라지므로 키보드 포커스 복귀
   }
 
   /* ---------- 메인: 배경 비디오 재생/정지 토글 ---------- */
@@ -368,8 +376,9 @@
           if (bad && ok) { field.focus(); ok = false; }
         });
         if (!ok) { e.preventDefault(); return; }
-        // [미확인-플레이스홀더] 플레이스홀더 action이면 전송 차단 + 안내 (action 미지정은 Netlify Forms 등 self-post로 허용)
-        if ((form.getAttribute('action') || '').indexOf('[') !== -1) {
+        // [미확인-플레이스홀더] 엔드포인트 미설정(플레이스홀더 action 또는 action 미지정)이면 전송 차단 + 안내
+        // 주의: 호스팅이 Cloudflare Pages라 자체 폼 처리(Netlify Forms류)가 없음 — 킥오프에서 Formspree 등 외부 endpoint를 action에 반드시 지정할 것
+        if ((form.getAttribute('action') || '[').indexOf('[') !== -1) {
           e.preventDefault();
           var note = form.querySelector('.endpoint-note');
           if (note) { note.textContent = t(COMMON.errEndpoint); note.style.display = 'block'; note.style.color = '#DC2626'; }
