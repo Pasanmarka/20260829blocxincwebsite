@@ -92,6 +92,12 @@
       zh: '韩国京畿道金浦市 [详细地址待确认]',
       ja: '韓国京畿道金浦市 [詳細住所は確認中]'
     },
+    telVal: {
+      ko: '031-804-9385 [확인 필요]',
+      en: '031-804-9385 [TBC]',
+      zh: '031-804-9385 [待确认]',
+      ja: '031-804-9385 [確認中]'
+    },
     menuOpen: { ko: '메뉴 열기', en: 'Open menu', zh: '打开菜单', ja: 'メニューを開く' },
     menuClose: { ko: '메뉴 닫기', en: 'Close menu', zh: '关闭菜单', ja: 'メニューを閉じる' },
     langSelect: { ko: '언어 선택', en: 'Select language', zh: '选择语言', ja: '言語選択' },
@@ -282,7 +288,7 @@
     html += t(COMMON.ceo) + ': [대표자명 - 킥오프 확보 필요] &nbsp;|&nbsp; ' + t(COMMON.addr) + ': ' + t(COMMON.addrVal) + '<br>';
     html += t(COMMON.bizNo) + ': [사업자등록번호 - 확보 필요]<br>';
     // [확인 필요] 대표전화 031-804-9385 는 공고상 추정치 — 클라이언트 확인 후 확정
-    html += t(COMMON.tel) + ': 031-804-9385 &nbsp;|&nbsp; ' + t(COMMON.fax) + ': [팩스번호 - 확보 필요] &nbsp;|&nbsp; ' + t(COMMON.email) + ': <a href="mailto:blocxinc@gmail.com">blocxinc@gmail.com</a>';
+    html += t(COMMON.tel) + ': ' + t(COMMON.telVal) + ' &nbsp;|&nbsp; ' + t(COMMON.fax) + ': [팩스번호 - 확보 필요] &nbsp;|&nbsp; ' + t(COMMON.email) + ': <a href="mailto:blocxinc@gmail.com">blocxinc@gmail.com</a>';
     html += '</address>';
     // 통신판매업 신고번호: 판매행위(결제 기능)가 있는 경우에만 표기 — 현재 소개형 사이트로 생략
     html += '<p class="copyright">© 2026 BLOCX INC. All rights reserved.</p>';
@@ -307,9 +313,10 @@
     var btn = document.getElementById('video-toggle');
     if (!video || !btn) return;
     // 로드 실패 시 poster 배경 유지 (video 요소에 poster 배경이 CSS로 깔려 있음)
-    video.addEventListener('error', function () { video.style.display = 'none'; btn.style.display = 'none'; }, true);
-    var src = video.querySelector('source');
-    if (src) src.addEventListener('error', function () { video.style.display = 'none'; btn.style.display = 'none'; });
+    // 브라우저는 마지막 <source>까지 실패했을 때 그 source에 error를 발생시킴 → 전체에 바인딩
+    function onFail() { video.style.display = 'none'; btn.style.display = 'none'; }
+    video.addEventListener('error', onFail, true);
+    video.querySelectorAll('source').forEach(function (s) { s.addEventListener('error', onFail); });
     function sync() {
       var paused = video.paused;
       btn.textContent = paused ? '▶' : '❚❚';
