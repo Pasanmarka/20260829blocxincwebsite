@@ -351,6 +351,18 @@ body.sub { padding-top: var(--header-h); }
 .download-item .doc-name { font-weight: 600; }
 .download-item .doc-meta { font-size: 13px; color: var(--c-gray); margin-top: 2px; }
 
+/* CEO 인사말 프로필 카드 */
+.ceo-card { display: flex; gap: var(--sp-4); align-items: flex-start; margin-bottom: var(--sp-4); }
+.ceo-card .ceo-photo { flex: 0 0 220px; margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg); }
+.ceo-card .ceo-photo img { width: 100%; display: block; }
+.ceo-card .ceo-body { min-width: 0; }
+.ceo-card .ceo-body h3 { margin-top: 0; }
+@media (max-width: 767px) {
+  .ceo-card { flex-direction: column; align-items: center; }
+  .ceo-card .ceo-photo { flex-basis: auto; width: 200px; }
+  .ceo-card .ceo-body { text-align: left; }
+}
+
 /* 본문 콘텐츠 이미지 */
 .content-img { margin: var(--sp-3) 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .content-img img { width: 100%; display: block; }

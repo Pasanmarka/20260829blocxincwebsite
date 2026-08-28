@@ -70,6 +70,7 @@ privacy.html          개인정보처리방침
 | 카탈로그/시방서 PDF | /assets/docs/ | 파일 배치 후 링크 교체 |
 | 메인 배경 영상 | /assets/video/ (README.txt 참고) | 미배치 시 poster 이미지 폴백 |
 | 로고 원본·CI 컬러 | /assets/img/logo.svg, style.css `:root` | |
+| 대표 프로필 사진 | /assets/img/ceo-portrait.jpg | 현재 실루엣 플레이스홀더 — 실제 대표 사진(640x800 세로형)으로 파일만 교체. 실존 인물 스톡사진 사용은 초상권·오인 표시 위험이 있어 비권장 |
 | 회사 슬로건 | index.html 히어로 카피 | 현재 제안 카피 |
 | 폼 엔드포인트 | 견적/A-S 폼 action | Formspree/Netlify Forms 등 결정 |
 | 개인정보 보유기간·보호책임자·시행일 | privacy.html | |
