@@ -19,8 +19,11 @@ python -m http.server 8000
 ## 배포
 
 ```bash
-# Cloudflare Pages (wrangler)
-wrangler pages deploy . --project-name=20260829blocxincwebsite
+# Cloudflare Pages (wrangler) — 반드시 git 추적 파일만 담은 클린 디렉터리에서 배포
+# (작업 디렉터리를 직접 배포하면 .gstack/ 등 로컬 도구 파일까지 업로드될 수 있음)
+git checkout-index -a -f --prefix=/tmp/deploy-dist/
+rm /tmp/deploy-dist/.gitignore
+wrangler pages deploy /tmp/deploy-dist --project-name=20260829blocxincwebsite --branch main
 ```
 
 GitHub에 push한 뒤 Cloudflare Pages 대시보드에서 Git 연동을 걸어두면 push마다 자동 배포됩니다(빌드 명령 없음, 출력 디렉터리 `/`).

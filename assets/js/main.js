@@ -94,6 +94,8 @@
       zh: '韩国京畿道金浦市',
       ja: '韓国京畿道金浦市'
     },
+    navMain: { ko: '주 메뉴', en: 'Main menu', zh: '主菜单', ja: 'メインメニュー' },
+    navLoc: { ko: '현재 위치', en: 'You are here', zh: '当前位置', ja: '現在位置' },
     menuOpen: { ko: '메뉴 열기', en: 'Open menu', zh: '打开菜单', ja: 'メニューを開く' },
     menuClose: { ko: '메뉴 닫기', en: 'Close menu', zh: '关闭菜单', ja: 'メニューを閉じる' },
     langSelect: { ko: '언어 선택', en: 'Select language', zh: '选择语言', ja: '言語選択' },
@@ -115,7 +117,7 @@
 
   /* ---------- 페이지 로컬 번역 사전 ---------- */
   var pageDict = { en: {}, zh: {}, ja: {} };
-  var koOriginals = {}; // 한국어 원문 백업 (DOM에서 수집)
+  var koTitle = ''; // 한국어 문서 제목 백업
 
   function loadPageDict() {
     var el = document.getElementById('page-i18n');
@@ -131,14 +133,15 @@
     var nodes = document.querySelectorAll('[data-i18n]');
     nodes.forEach(function (node) {
       var key = node.getAttribute('data-i18n');
-      if (!(key in koOriginals)) koOriginals[key] = node.innerHTML;
-      if (lang === 'ko') { node.innerHTML = koOriginals[key]; return; }
+      // 원문은 노드별로 캐시 (같은 키를 여러 노드가 공유해도 각자 원문 유지)
+      if (node.__ko === undefined) node.__ko = node.innerHTML;
+      if (lang === 'ko') { node.innerHTML = node.__ko; return; }
       var v = pageDict[lang] && pageDict[lang][key];
-      node.innerHTML = (v !== undefined && v !== '') ? v : koOriginals[key]; // 번역 누락 시 한국어 폴백
+      node.innerHTML = (v !== undefined && v !== '') ? v : node.__ko; // 번역 누락 시 한국어 폴백
     });
     // 문서 제목 번역 (page-i18n 의 "meta.title" 키 사용, 없으면 원문 유지)
-    if (!koOriginals['__title']) koOriginals['__title'] = document.title;
-    if (lang === 'ko') document.title = koOriginals['__title'];
+    if (!koTitle) koTitle = document.title;
+    if (lang === 'ko') document.title = koTitle;
     else if (pageDict[lang] && pageDict[lang]['meta.title']) document.title = pageDict[lang]['meta.title'];
   }
 
@@ -162,7 +165,7 @@
     html += '<a href="#content" class="skip-link">' + t(COMMON.skip) + '</a>';
     html += '<header class="site-header"><div class="header-inner">';
     html += '<a href="/index.html" class="logo"><img src="/assets/img/logo.svg" alt="주식회사 브록스 BLOCX INC. 로고">BLOCX</a>';
-    html += '<div class="gnb-wrap"><nav aria-label="주 메뉴"><ul class="gnb">';
+    html += '<div class="gnb-wrap"><nav aria-label="' + t(COMMON.navMain) + '"><ul class="gnb">';
     SITE_MAP.forEach(function (sec) {
       var isActive = currentSection === sec;
       var hasSub = sec.items.length > 0;
@@ -214,36 +217,46 @@
         }
       });
     });
-    // ESC로 모바일 메뉴/언어 메뉴 닫기
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if (document.body.classList.contains('nav-open')) {
-        document.body.classList.remove('nav-open');
-        if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
-      }
-      closeLangMenu();
-    });
-    // 언어 전환 드롭다운
+    // 언어 전환 드롭다운 (요소 스코프 — 재렌더 시마다 새 요소에 바인딩)
     var switcher = document.querySelector('.lang-switcher');
     var curBtn = switcher && switcher.querySelector('.lang-current');
-    function closeLang() { if (switcher) { switcher.classList.remove('open'); curBtn.setAttribute('aria-expanded', 'false'); } }
-    window.closeLangMenu = closeLang;
     if (curBtn) {
       curBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         var open = switcher.classList.toggle('open');
         curBtn.setAttribute('aria-expanded', String(open));
       });
-      document.addEventListener('click', function (e) {
-        if (!switcher.contains(e.target)) closeLang();
-      });
       switcher.querySelectorAll('.lang-menu button').forEach(function (b) {
         b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
       });
     }
+    // 문서 레벨 리스너는 1회만 바인딩 (언어 전환 재렌더 시 누적 방지) — 현재 DOM을 매번 조회
+    if (!docListenersBound) {
+      docListenersBound = true;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (document.body.classList.contains('nav-open')) {
+          document.body.classList.remove('nav-open');
+          var tg = document.querySelector('.nav-toggle');
+          if (tg) { tg.setAttribute('aria-expanded', 'false'); tg.focus(); }
+        }
+        closeLangMenu();
+      });
+      document.addEventListener('click', function (e) {
+        var sw = document.querySelector('.lang-switcher');
+        if (sw && !sw.contains(e.target)) closeLangMenu();
+      });
+    }
   }
 
-  function closeLangMenu() { if (window.closeLangMenu) window.closeLangMenu(); }
+  var docListenersBound = false;
+  function closeLangMenu() {
+    var sw = document.querySelector('.lang-switcher');
+    if (!sw) return;
+    sw.classList.remove('open');
+    var b = sw.querySelector('.lang-current');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
 
   /* ---------- 서브 상단(히어로+브레드크럼) / LNB 렌더 ---------- */
   function renderSubShell() {
@@ -251,7 +264,7 @@
     if (top && currentSection) {
       var pageTitle = currentItem ? t(currentItem.title) : t(currentSection.title);
       var html = '<section class="page-hero"><div><h1>' + pageTitle + '</h1></div></section>';
-      html += '<nav class="breadcrumb" aria-label="현재 위치"><ol>';
+      html += '<nav class="breadcrumb" aria-label="' + t(COMMON.navLoc) + '"><ol>';
       html += '<li><a href="/index.html">' + t(COMMON.home) + '</a></li>';
       html += '<li>' + t(currentSection.title) + '</li>';
       if (currentItem && currentItem !== currentSection) html += '<li>' + t(currentItem.title) + '</li>';
@@ -295,13 +308,16 @@
     if (code === lang) { closeLangMenu(); return; }
     lang = code;
     localStorage.setItem(LANG_KEY, code);
+    document.body.classList.remove('nav-open'); // 모바일 메뉴가 열린 채 전환 시 상태 불일치 방지
     renderHeader();
     renderSubShell();
     renderFooter();
     applyI18n();
+    if (syncVideoLabel) syncVideoLabel(); // 배경영상 토글 aria-label도 현재 언어로 갱신
   }
 
   /* ---------- 메인: 배경 비디오 재생/정지 토글 ---------- */
+  var syncVideoLabel = null;
   function initVideo() {
     var video = document.getElementById('bg-video');
     var btn = document.getElementById('video-toggle');
@@ -323,6 +339,7 @@
     });
     video.addEventListener('play', sync);
     video.addEventListener('pause', sync);
+    syncVideoLabel = sync;
     sync();
   }
 
@@ -351,8 +368,8 @@
           if (bad && ok) { field.focus(); ok = false; }
         });
         if (!ok) { e.preventDefault(); return; }
-        // [미확인-플레이스홀더] 폼 엔드포인트 미설정 시 전송 차단 + 안내
-        if (form.getAttribute('action').indexOf('[') !== -1) {
+        // [미확인-플레이스홀더] 플레이스홀더 action이면 전송 차단 + 안내 (action 미지정은 Netlify Forms 등 self-post로 허용)
+        if ((form.getAttribute('action') || '').indexOf('[') !== -1) {
           e.preventDefault();
           var note = form.querySelector('.endpoint-note');
           if (note) { note.textContent = t(COMMON.errEndpoint); note.style.display = 'block'; note.style.color = '#DC2626'; }
