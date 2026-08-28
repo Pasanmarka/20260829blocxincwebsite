@@ -422,6 +422,10 @@ body.home .site-footer { display: none; } /* 메인은 스크롤 없는 단일 �
 @media (max-width: 767px) {
   :root { --fs-h1: 28px; --fs-h2: 23px; --fs-h3: 19px; --header-h: 60px; }
 
+  /* backdrop-filter가 있는 조상은 fixed 자손(.gnb-wrap)의 기준 박스가 되어
+     모바일 전체화면 메뉴가 헤더 높이로 잘리는 버그 발생 → 모바일에선 블러 제거 */
+  body.home .site-header { backdrop-filter: none; }
+
   .nav-toggle { display: block; }
 
   /* 모바일 전체화면 슬라이드 메뉴 + 아코디언 */
